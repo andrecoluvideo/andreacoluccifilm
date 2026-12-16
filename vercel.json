@@ -1,0 +1,7 @@
+{
+  "functions": {
+    "api/reviews.mjs": {
+      "maxDuration": 60
+    }
+  }
+}
