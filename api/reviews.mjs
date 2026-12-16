@@ -32,7 +32,7 @@ async function readOriginal(config){
  return data.items.filter(x=>x&&typeof x==='object').map(normalizeItem).filter(x=>x.name&&x.text&&Number.isInteger(x.stars)&&x.stars>=1&&x.stars<=5)
 }
 export async function GET(){
- const cfg=settings();if(!cfg)return fail('not_configured',503);
+ const cfg=settings();if(!cfg)return fail((process.env.AC_REVIEWS_KEY||'').trim()?'invalid_endpoint':'missing_key',503);
  try{return reply({ok:true,items:await readOriginal(cfg)})}catch{return fail('read_unavailable',502)}
 }
 // Simple browser-origin, validation, honeypot and per-instance burst gate.
